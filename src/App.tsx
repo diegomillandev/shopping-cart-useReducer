@@ -1,11 +1,15 @@
 import { Cart } from "./components/cart";
 import { Header } from "./components/header";
 import { ProductList } from "./components/product-list";
-import { useReducer } from "react";
+import { useEffect, useReducer } from "react";
 import { cartReducer, initialState } from "./reducers/cart-reducer";
 
 export const App = () => {
   const [state, dispatch] = useReducer(cartReducer, initialState);
+
+  useEffect(() => {
+    localStorage.setItem("cart", JSON.stringify(state?.cart));
+  }, [state?.cart]);
 
   return (
     <main>

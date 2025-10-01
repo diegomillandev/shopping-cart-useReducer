@@ -24,8 +24,13 @@ type CartState = {
   totalAmount: number;
 };
 
+const localStorageCart = (): IitemCart[] => {
+  const cart = localStorage.getItem("cart");
+  return cart ? (JSON.parse(cart) as IitemCart[]) : [];
+};
+
 export const initialState: CartState = {
-  cart: [],
+  cart: localStorageCart(),
   totalItems: 0,
   totalAmount: 0,
 };
